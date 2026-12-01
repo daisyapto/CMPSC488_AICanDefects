@@ -1,10 +1,20 @@
-# pip install -r requirements.txt
+# Requirements for can_inspection_station_hailo_hough.py
+# Install: pip install -r requirements.txt
+
 numpy
 opencv-python
-ultralytics        # YOLO (installs torch)
-PyQt6              # station/ apps
+ultralytics>=8.0
+PyQt6>=6.4
+gpiod>=2.0          # libgpiod v2 Python API (request_lines / LineSettings); Pi 5 GPIO
 
-# Not on pip - install separately:
-#   PySpin  - Teledyne/FLIR Spinnaker SDK Python wheel (camera)
-#   gpiod   - on the Raspberry Pi: sudo apt install python3-libgpiod
-#   tkinter - comes with Python (sudo apt install python3-tk on the Pi)
+# --- Not on PyPI: install manually ---
+# PySpin (Teledyne FLIR Spinnaker SDK Python bindings):
+#   1. Install the Spinnaker SDK for your OS/arch (ARM64 for Raspberry Pi)
+#   2. pip install spinnaker_python-<version>-cp3XX-<platform>.whl  (from the SDK download)
+#
+# Hailo-8 runtime (needed to run the .hef model):
+#   sudo apt install hailo-all            (Raspberry Pi OS)
+#   or pip install hailort-<version>-cp3XX-<platform>.whl  (from the Hailo Developer Zone)
+#
+# Optional - for building an executable:
+# pyinstaller
